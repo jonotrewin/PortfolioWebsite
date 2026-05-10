@@ -9,181 +9,141 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Shadows+Into+Light">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato">
     <script src="./javascript/workPreview.js" defer></script>
-    <meta name="viewport" 
-    content="width=device-width">
 </head>
 <body>
 
+    <!-- Modal backdrop -->
+    <div id="modal-backdrop"></div>
+
+    <!-- Work info modal -->
     <div id="homepage-workinfobox">
-        
-        <img id= homepage-workinfobox-closebutton src="./images/close window.png" width="100px" alt="">
+        <img id="homepage-workinfobox-closebutton" src="./images/close window.png" width="60px" alt="Close window">
         <h1 id="homepage-workinfobox-title">30 Birds</h1>
         <h3 class="squigglytext"><span id="homepage-workinfobox-specialtext"><strong>Role:</strong></span> <span id="homepage-workinfobox-role">Narrative Designer</span></h3>
         <div class="rows">
-
-            
-           
-            <div id="homepage-workinfobox-imageorvideo"style=" min-width: 60%; height: auto; ">
-               
-                <iframe id="homepage-workinfobox-video" style="height: 50vh; " src="https://www.youtube.com/embed/zfa0gMgN-w4?si=Upv9y-kJZ-eMwKnG&amp;start=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen width="100%"></iframe>
-             
-               
+            <div id="homepage-workinfobox-imageorvideo" style="min-width: 60%; height: auto;">
+                <iframe id="homepage-workinfobox-video"
+                    style="height: 50vh;"
+                    src="https://www.youtube.com/embed/zfa0gMgN-w4?si=Upv9y-kJZ-eMwKnG&amp;start=1"
+                    title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                    width="100%">
+                </iframe>
             </div>
-
-            <div class="column" style="height: 22.5rem; background-color: var(--cream);">
-                <p  id="homepage-workinfobox-description">
-                    For this project Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque, iusto praesentium quis corporis delectus et? Velit neque quae dolore placeat a, labore nisi eos blanditiis tempore reiciendis voluptates officiis quia!looking
-
-                    
+            <div class="column" style="background-color: var(--cream);">
+                <p id="homepage-workinfobox-description">
+                    For this project Lorem ipsum dolor sit amet consectetur adipisicing elit.
                 </p>
-                <a class="squareTitle" id="homepage-workinfobox-link"><span id="homepage-workinfobox-linktext"><h3>This is a link</h3></span></a>
+                <a class="squareTitle" id="homepage-workinfobox-link">
+                    <span id="homepage-workinfobox-linktext"><h3>This is a link</h3></span>
+                </a>
             </div>
-           
-
         </div>
-   
-`
-
     </div>
 
     <nav>
         <ul>
             <li><h1 id="namelogo">Jonathon Trewin</h1></li>
-            <li><img src="./images/WebsiteLogo.png" width="275px"></li>
+            <li><img src="./images/WebsiteLogo.png" width="200px" alt="Logo"></li>
             <ul>
-                <a href="./cv.html"><li><h3 class="squareTitle">CV</h3></li></a>
-                <a   href="#homepage-highlightedworkfull"><li><h3 class="squareTitle">Work</h3></li></a>   
+                <li><a href="./cv.html"><h3 class="squareTitle">CV</h3></a></li>
+                <li><a href="#homepage-highlightedworkfull"><h3 class="squareTitle">Work</h3></a></li>
             </ul>
         </ul>
     </nav>
 
     <main>
-        <img id="picofme" src="./images/Pic of Jono.png">
-        <section class="mainsection" id="homepage-welcometext">
-            <h1>So, you're probably wondering</h1>
-            <h2>Who the heck is this guy?</h2>
-            <p>If you've come all this way, it's probably a question worth answering! I'm a young game developer/designer based in Antwerp, Belgium with Right to Work in both the UK and EU. <br><br>
-                
+        <!-- Hero: wrapper lets us position the photo relative to the welcome box -->
+        <div id="hero-wrapper">
+            <img id="picofme" src="./images/Pic of Jono.png" alt="Photo of Jonathon">
+            <section class="mainsection" id="homepage-welcometext">
+                <h1>So, you're probably wondering</h1>
+                <h2>Who the heck is this guy?</h2>
+                <p>If you've come all this way, it's probably a question worth answering! I'm a young game developer/designer based in Antwerp, Belgium with Right to Work in both the UK and EU.<br><br>
+
                 But more than that, I'm someone passionate about digital storytelling. Everything around us is structured by the stories that are told. This adage is as true for the simplest act of making breakfast, as it is for the composition of a multi-tiered symphony.
-                
+
                 <br><br>
-                
-                Stories are where we go to get away, and where we feel most at home. 
-                
+
+                Stories are where we go to get away, and where we feel most at home.
+
                 <br><br>
-                
-                This is what connects all of my work, from  my game development to my narrative design; the websites I create and my work in 2D and 3D art. I am, at all times, experimenting with and exploring the what, why and how of digital storytelling.</p>
-          
+
+                This is what connects all of my work, from my game development to my narrative design; the websites I create and my work in 2D and 3D art. I am, at all times, experimenting with and exploring the what, why and how of digital storytelling.</p>
 
                 <p>More recently, I was Winner of Grads In Gaming's Rising Star 2024 - Game Design Category for my game: <b>Illegal Harvest</b>, and selected for Into Games' IG50 programming category</p>
-      
-          
-            <a href="./cv.html"><button style="cursor: pointer;">Check Out My CV</button></a>
-                
 
-        </section>
-     
+                <a href="./cv.html"><button>Check Out My CV</button></a>
+            </section>
+        </div>
+
         <section class="mainsection" id="homepage-highlightedworkfull">
             <h1 class="squigglytext">Recent Work</h1>
-            <br><br><br><br><br><br><br>
+            <br><br>
             <h2 class="squigglytext">Technical Design</h2>
-            <div  id="homepage-highlightedwork">
+            <div id="homepage-highlightedwork">
+                <article id="fathobocard">
+                    <img src="./images/FatHoboBanner.png" alt="Fat Hobo game">
+                </article>
+                <article id="beestekeuzecard">
+                    <img src="./images/BeesteKeuzeBG.png" alt="Beeste Keuze game">
+                </article>
+                <article id="illegalharvestcard">
+                    <img src="./images/illegalHarvestBackground.png" alt="Illegal Harvest game">
+                </article>
+                <article id="ratcard">
+                    <img src="./images/ratlingratscover.png" alt="Ratling Rats game">
+                </article>
+                <article id="bigmekcard">
+                    <img src="./images/bigmek.webp" alt="Big Mek game">
+                </article>
+                <article id="supermarketcard">
+                    <img src="./images/Supermarket.png" alt="Supermarket game">
+                </article>
+                <article id="groovercard">
+                    <img src="./images/groover.jpeg" alt="Groover game">
+                </article>
+            </div>
 
-                    <article id="fathobocard">
-                        <img src="./images/FatHoboBanner.png"  alt="illegalharvestcardimage" >
-                    </article>
-                    <article id="beestekeuzecard">
-                        <img src="./images/BeesteKeuzeBG.png"  alt="illegalharvestcardimage" >
-                    </article>
-
-                    <article id="illegalharvestcard">
-                        <img src="./images/illegalHarvestBackground.png"  alt="illegalharvestcardimage" >
-                    </article>
-
-                    <article id="ratcard">
-                        <img src="./images/ratlingratscover.png"  alt="ratlingrats" >
-                    </article>
-
-                    <article id="bigmekcard">
-                        <img src="./images/bigmek.webp"  alt="illegalharvestcardimage">
-                    </article>
-
-                    <article id="supermarketcard">
-                        <img src="./images/Supermarket.png" alt="illegalharvestcardimage">
-                    </article>
-
-                    <article id="groovercard">
-                        <img src="./images/groover.jpeg" alt="illegalharvestcardimage">
-                    </article>
-
-                    </div>
-               
-
-                <h2 class="squigglytext">Writing</h2>
-
-                <div  id="homepage-highlightedwork">
+            <h2 class="squigglytext">Writing</h2>
+            <div id="homepage-highlightedwork">
                 <article id="30birdscard">
-                    <img src="./images/30birds.jpg"  alt="illegalharvestcardimage">
+                    <img src="./images/30birds.jpg" alt="30 Birds">
                 </article>
-               
-
-               
-               
                 <article id="quintencard">
-                    <img src="./images/QuentinAndTheRabbit.png"  alt="illegalharvestcardimage">
-                    
-               
-                    
+                    <img src="./images/QuentinAndTheRabbit.png" alt="Quinten and the Rabbit">
                 </article>
-                    <article id="cbcard">
-                        <img src="./images/cbEyes.png"  alt="illegalharvestcardimage">
-                    </article>
-                
-                    </div>
-              
-
-                
-
-    
+                <article id="cbcard">
+                    <img src="./images/cbEyes.png" alt="Cartoonbase">
+                </article>
+            </div>
         </section>
 
-        
         <div id="linkssection">
             <h1>Looking for something specific?</h1>
-            
             <div id="homepage-portfoliolinks">
                 <h2 class="squareTitle">Programming</h2>
                 <h2 class="squareTitle">Tech Design</h2>
                 <h2 class="squareTitle">Narrative Design</h2>
             </div>
-
-            
-
         </div>
-
-       
-
-
-
 
         <footer>
             <section id="homepage-contactme">
                 <h1>Reach out!</h1>
                 <div class="socmedlinks">
-                    <a href="mailto:jon.mayes@outlook.com"><img src="./images/email.png" alt=""></a>
-                    <a href="https://www.instagram.com/jonotrewin/"><img src="./images/instagram.png" alt=""></a>
-                    <a href="https://www.linkedin.com/in/jonathon-mayes-474a31b3/"><img src="./images/linkedin.png" alt=""></a>
-                    <a href="https://jonathon-trewin.itch.io/"><img src="./images/itch.png" alt=""></a>
+                    <a href="mailto:jon.mayes@outlook.com"><img src="./images/email.png" alt="Email"></a>
+                    <a href="https://www.instagram.com/jonotrewin/"><img src="./images/instagram.png" alt="Instagram"></a>
+                    <a href="https://www.linkedin.com/in/jonathon-mayes-474a31b3/"><img src="./images/linkedin.png" alt="LinkedIn"></a>
+                    <a href="https://jonathon-trewin.itch.io/"><img src="./images/itch.png" alt="itch.io"></a>
                 </div>
             </section>
-            
             <p style="color: var(--cream); text-align: center;">&copy;Jonathon Mayes 2024</p>
-            <a style="color: var(--cream); padding-left: 2rem;text-decoration: none;" href="https://www.flaticon.com/free-icons/instagram-logo" title="instagram logo icons">Social media icons created by Freepik - Flaticon</a>
+            <a style="color: var(--cream); padding-left: 2rem; text-decoration: none;" href="https://www.flaticon.com/free-icons/instagram-logo" title="instagram logo icons">Social media icons created by Freepik - Flaticon</a>
         </footer>
-       
-       
-
-        </div>
     </main>
+
 </body>
 </html>
