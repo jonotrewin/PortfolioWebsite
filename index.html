@@ -1,149 +1,753 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jonathon Trewin - Portfolio</title>
-    <link rel="stylesheet" href="./css/reset.css">
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Shadows+Into+Light">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato">
-    <script src="./javascript/workPreview.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonathon Trewin — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Lato:wght@400;700&display=swap">
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --yellow:   #FFD10F;
+      --dark:     #2a2a2a;
+      --mid:      #3e3e3e;
+      --cream:    #fefff3;
+      --red:      #dd6666;
+      --pink:     #dd66d5;
+      --hand:     'Shadows Into Light', cursive;
+      --body:     'Lato', sans-serif;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      background-color: var(--dark);
+      color: var(--cream);
+      overflow-x: hidden;
+      /* The original signature diamond pattern */
+      background-image:
+        linear-gradient(135deg, var(--dark)  25%, transparent 25%),
+        linear-gradient(225deg, var(--yellow) 25%, transparent 25%),
+        linear-gradient(45deg,  var(--red)    25%, transparent 25%),
+        linear-gradient(315deg, var(--pink)   25%, var(--cream) 25%);
+      background-position: 11px 0, 11px 0, 0 0, 0 0;
+      background-size: 66px 66px;
+      background-repeat: repeat;
+      background-attachment: fixed;
+    }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+    h1, h2, h3 {
+      font-family: var(--hand);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--dark);
+      border-bottom: 3px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--hand);
+      font-size: 1.6rem;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .nav-logo img {
+      height: 44px;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--hand);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: var(--dark);
+      background: var(--yellow);
+      padding: 0.35rem 1rem;
+      letter-spacing: 0.05em;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover { background: var(--cream); }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 64px);
+      align-items: center;
+    }
+    .hero-text {
+      background: var(--cream);
+      padding: 4rem 3rem 4rem 4rem;
+      color: var(--dark);
+      position: relative;
+      /* slight skew for character */
+      clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .hero-eyebrow {
+      font-family: var(--hand);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      color: var(--mid);
+      transform: rotate(-2deg);
+      display: inline-block;
+    }
+    .hero-title {
+      font-family: var(--hand);
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      color: var(--yellow);
+      -webkit-text-stroke: 2px var(--dark);
+      transform: rotate(-1.5deg);
+      display: inline-block;
+      line-height: 1.05;
+    }
+    .hero-body {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--dark);
+      max-width: 52ch;
+    }
+    .hero-award {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+      background: var(--yellow);
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      transform: rotate(-0.8deg);
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--hand);
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      background: var(--dark);
+      color: var(--yellow);
+      border: 3px solid var(--dark);
+      padding: 0.7rem 2rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      align-self: flex-start;
+    }
+    .btn:hover { background: var(--yellow); color: var(--dark); }
+
+    .hero-image-side {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      min-height: calc(100vh - 64px);
+      overflow: hidden;
+    }
+    .hero-image-side img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      transform: rotate(4deg);
+      filter: drop-shadow(4px 8px 16px rgba(0,0,0,0.5));
+      transition: transform 0.4s ease;
+    }
+    .hero-image-side img:hover { transform: rotate(1deg) scale(1.02); }
+
+    /* ─── SECTION WRAPPER ────────────────────────────────────── */
+    .section-card {
+      background: var(--cream);
+      color: var(--dark);
+      margin: 0;
+      padding: 4rem 4rem 5rem;
+      position: relative;
+    }
+    .section-card + .section-card { border-top: 4px solid var(--dark); }
+
+    .section-label {
+      font-family: var(--hand);
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-transform: uppercase;
+      color: var(--dark);
+      display: inline-block;
+      transform: rotate(-2deg);
+      margin-bottom: 3rem;
+      /* the yellow halo shadow */
+      text-shadow:
+        6px 0 var(--yellow), -6px 0 var(--yellow),
+        0 6px var(--yellow), 0 -6px var(--yellow),
+        6px 6px var(--yellow), -6px -6px var(--yellow),
+        6px -6px var(--yellow), -6px 6px var(--yellow);
+    }
+    .section-sublabel {
+      font-family: var(--hand);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      color: var(--mid);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+      margin-top: 3rem;
+      border-bottom: 2px solid var(--dark);
+      padding-bottom: 0.3rem;
+    }
+
+    /* ─── WORK GRID ──────────────────────────────────────────── */
+    .work-section {
+      background: var(--dark);
+      padding: 4rem;
+      /* re-apply the pattern locally */
+      background-image:
+        repeating-linear-gradient(45deg, #1a1a1a, #1a1a1a 20px, #fefff205 20px, #fefff205 80px);
+    }
+    .work-section .section-label { color: var(--cream); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: border-color 0.2s, transform 0.3s;
+      animation: bob 4s ease-in-out infinite;
+    }
+    .work-card:nth-child(2) { animation-delay: 0.6s; }
+    .work-card:nth-child(3) { animation-delay: 1.2s; }
+    .work-card:nth-child(4) { animation-delay: 1.8s; }
+    .work-card:nth-child(5) { animation-delay: 2.4s; }
+    .work-card:nth-child(6) { animation-delay: 3.0s; }
+    .work-card:nth-child(7) { animation-delay: 0.3s; }
+
+    .work-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s;
+    }
+    .work-card:hover {
+      border-color: var(--yellow);
+      animation: none;
+      transform: translateY(-4px) rotate(-1deg);
+    }
+    .work-card:hover img { transform: scale(1.06); }
+    .work-card-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(42,42,42,0.88);
+      color: var(--yellow);
+      font-family: var(--hand);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      padding: 0.4rem 0.6rem;
+      transform: translateY(100%);
+      transition: transform 0.25s;
+      letter-spacing: 0.05em;
+    }
+    .work-card:hover .work-card-label { transform: translateY(0); }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ─── LINKS SECTION ──────────────────────────────────────── */
+    .links-section {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: var(--dark);
+    }
+    .links-section h2 {
+      font-family: var(--hand);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--dark);
+      background: var(--yellow);
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      margin-bottom: 2.5rem;
+      transform: rotate(-1deg);
+    }
+    .links-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-family: var(--hand);
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      background: var(--yellow);
+      color: var(--dark);
+      padding: 0.6rem 1.8rem;
+      border: 3px solid var(--cream);
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .pill:hover { background: var(--cream); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      border-top: 4px solid var(--yellow);
+      padding: 3rem 4rem 2rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .footer-label {
+      font-family: var(--hand);
+      font-size: 2rem;
+      color: var(--yellow);
+      text-transform: uppercase;
+    }
+    .socmed {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .socmed a img {
+      width: 2.8rem;
+      filter: invert(1);
+      opacity: 0.8;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .socmed a img:hover { opacity: 1; transform: scale(1.15) rotate(-5deg); }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: #888;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* ─── MODAL ──────────────────────────────────────────────── */
+    #modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    #modal-backdrop.open { display: flex; }
+
+    #modal {
+      background: var(--cream);
+      color: var(--dark);
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      border: 4px solid var(--dark);
+      box-shadow: 8px 8px 0 var(--yellow);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .modal-header {
+      padding: 2rem 2rem 1rem;
+      background: rgba(42,42,42,0.82);
+      backdrop-filter: blur(4px);
+    }
+    #modal-title {
+      font-family: var(--hand);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    #modal-role {
+      font-family: var(--hand);
+      font-size: 1.1rem;
+      color: var(--cream);
+      opacity: 0.85;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .modal-video-wrap {
+      background: #000;
+      aspect-ratio: 16/9;
+      grid-column: 1 / -1;
+    }
+    .modal-video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: none;
+    }
+    .modal-desc {
+      grid-column: 1 / -1;
+      padding: 1.5rem 2rem;
+      font-size: 1rem;
+      line-height: 1.7;
+      white-space: pre-line;
+      color: var(--dark);
+      background: var(--cream);
+    }
+    .modal-footer {
+      padding: 1rem 2rem 1.5rem;
+      background: var(--cream);
+      border-top: 2px solid var(--dark);
+    }
+    .modal-link {
+      display: inline-block;
+      font-family: var(--hand);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      background: var(--dark);
+      color: var(--yellow);
+      padding: 0.5rem 1.5rem;
+      border: 2px solid var(--dark);
+      transition: background 0.15s, color 0.15s;
+    }
+    .modal-link:hover { background: var(--yellow); color: var(--dark); }
+
+    #modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: var(--yellow);
+      border: 2px solid var(--dark);
+      color: var(--dark);
+      font-family: var(--hand);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      padding: 0.2rem 0.8rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      z-index: 10;
+    }
+    #modal-close:hover { background: var(--cream); }
+
+    /* ─── MOBILE ─────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-image-side { display: none; }
+      .hero-text { clip-path: none; padding: 3rem 1.5rem; }
+      .work-section, .section-card { padding: 2.5rem 1.5rem; }
+      .work-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .modal-body { grid-template-columns: 1fr; }
+      nav { padding: 0 1rem; }
+      .nav-links a { font-size: 0.9rem; padding: 0.3rem 0.6rem; }
+      #modal { max-height: 95vh; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Modal backdrop -->
-    <div id="modal-backdrop"></div>
+  <!-- ── NAV ──────────────────────────────────────────────── -->
+  <nav>
+    <a href="./index.html" class="nav-logo">
+      <img src="./images/WebsiteLogo.png" alt="Jonathon Trewin">
+    </a>
+    <ul class="nav-links">
+      <li><a href="./cv.html">CV</a></li>
+      <li><a href="#work">Work</a></li>
+    </ul>
+  </nav>
 
-    <!-- Work info modal -->
-    <div id="homepage-workinfobox">
-        <img id="homepage-workinfobox-closebutton" src="./images/close window.png" width="60px" alt="Close window">
-        <h1 id="homepage-workinfobox-title">30 Birds</h1>
-        <h3 class="squigglytext"><span id="homepage-workinfobox-specialtext"><strong>Role:</strong></span> <span id="homepage-workinfobox-role">Narrative Designer</span></h3>
-        <div class="rows">
-            <div id="homepage-workinfobox-imageorvideo" style="min-width: 60%; height: auto;">
-                <iframe id="homepage-workinfobox-video"
-                    style="height: 50vh;"
-                    src="https://www.youtube.com/embed/zfa0gMgN-w4?si=Upv9y-kJZ-eMwKnG&amp;start=1"
-                    title="YouTube video player"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                    width="100%">
-                </iframe>
-            </div>
-            <div class="column" style="background-color: var(--cream);">
-                <p id="homepage-workinfobox-description">
-                    For this project Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                </p>
-                <a class="squareTitle" id="homepage-workinfobox-link">
-                    <span id="homepage-workinfobox-linktext"><h3>This is a link</h3></span>
-                </a>
-            </div>
-        </div>
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-eyebrow">So, you're probably wondering…</span>
+      <h1 class="hero-title">Who the heck<br>is this guy?</h1>
+      <p class="hero-body">
+        I'm a young game developer/designer based in Antwerp, Belgium with Right to Work in both the UK and EU.<br><br>
+        More than that — I'm someone passionate about digital storytelling. From the simplest breakfast to a multi-tiered symphony, everything is shaped by the stories we tell. Stories are where we go to get away, and where we feel most at home.<br><br>
+        This connects all my work: game development, narrative design, web creation, 2D and 3D art. I'm always exploring the <em>what, why,</em> and <em>how</em> of digital storytelling.
+      </p>
+      <span class="hero-award">🏆 Rising Star 2024 — Grads In Gaming (Game Design) · IG50 Programming</span>
+      <a href="./cv.html" class="btn">Check Out My CV →</a>
+    </div>
+    <div class="hero-image-side">
+      <img src="./images/Pic of Jono.png" alt="A picture of Jono">
+    </div>
+  </section>
+
+  <!-- ── WORK ─────────────────────────────────────────────── -->
+  <section class="work-section" id="work">
+    <h2 class="section-label">Recent Work</h2>
+
+    <p class="section-sublabel" style="color:var(--yellow)">Technical Design</p>
+    <div class="work-grid" id="tech-grid">
+      <article class="work-card" id="fathobocard">
+        <img src="./images/FatHoboBanner.png" alt="Fat Hobo">
+        <span class="work-card-label">Fat Hobo</span>
+      </article>
+      <article class="work-card" id="beestekeuzecard">
+        <img src="./images/BeesteKeuzeBG.png" alt="Beeste Keuze">
+        <span class="work-card-label">Beeste Keuze</span>
+      </article>
+      <article class="work-card" id="illegalharvestcard">
+        <img src="./images/illegalHarvestBackground.png" alt="Illegal Harvest">
+        <span class="work-card-label">Illegal Harvest</span>
+      </article>
+      <article class="work-card" id="ratcard">
+        <img src="./images/ratlingratscover.png" alt="Ratling Rats">
+        <span class="work-card-label">Ratling Rats</span>
+      </article>
+      <article class="work-card" id="bigmekcard">
+        <img src="./images/bigmek.webp" alt="Big Mek & Kube">
+        <span class="work-card-label">Big Mek &amp; Kube</span>
+      </article>
+      <article class="work-card" id="supermarketcard">
+        <img src="./images/Supermarket.png" alt="Supermarket">
+        <span class="work-card-label">Supermarket</span>
+      </article>
+      <article class="work-card" id="groovercard">
+        <img src="./images/groover.jpeg" alt="Groover">
+        <span class="work-card-label">Groover</span>
+      </article>
     </div>
 
-    <nav>
-        <ul>
-            <li><h1 id="namelogo">Jonathon Trewin</h1></li>
-            <li><img src="./images/WebsiteLogo.png" width="200px" alt="Logo"></li>
-            <ul>
-                <li><a href="./cv.html"><h3 class="squareTitle">CV</h3></a></li>
-                <li><a href="#homepage-highlightedworkfull"><h3 class="squareTitle">Work</h3></a></li>
-            </ul>
-        </ul>
-    </nav>
+    <p class="section-sublabel" style="color:var(--yellow)">Writing</p>
+    <div class="work-grid">
+      <article class="work-card" id="30birdscard">
+        <img src="./images/30birds.jpg" alt="30 Birds">
+        <span class="work-card-label">30 Birds</span>
+      </article>
+      <article class="work-card" id="quintencard">
+        <img src="./images/QuentinAndTheRabbit.png" alt="Quinten and the Rabbit">
+        <span class="work-card-label">Quinten &amp; The Rabbit</span>
+      </article>
+      <article class="work-card" id="cbcard">
+        <img src="./images/cbEyes.png" alt="Cartoonbase">
+        <span class="work-card-label">Cartoonbase</span>
+      </article>
+    </div>
+  </section>
 
-    <main>
-        <!-- Hero: wrapper lets us position the photo relative to the welcome box -->
-        <div id="hero-wrapper">
-            <img id="picofme" src="./images/Pic of Jono.png" alt="Photo of Jonathon">
-            <section class="mainsection" id="homepage-welcometext">
-                <h1>So, you're probably wondering</h1>
-                <h2>Who the heck is this guy?</h2>
-                <p>If you've come all this way, it's probably a question worth answering! I'm a young game developer/designer based in Antwerp, Belgium with Right to Work in both the UK and EU.<br><br>
+  <!-- ── LINKS ─────────────────────────────────────────────── -->
+  <div class="links-section">
+    <h2>Looking for something specific?</h2>
+    <div class="links-row">
+      <span class="pill">Programming</span>
+      <span class="pill">Tech Design</span>
+      <span class="pill">Narrative Design</span>
+    </div>
+  </div>
 
-                But more than that, I'm someone passionate about digital storytelling. Everything around us is structured by the stories that are told. This adage is as true for the simplest act of making breakfast, as it is for the composition of a multi-tiered symphony.
+  <!-- ── FOOTER ────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-label">Reach out!</span>
+      <div class="socmed">
+        <a href="mailto:jon.mayes@outlook.com"><img src="./images/email.png" alt="Email"></a>
+        <a href="https://www.instagram.com/jonotrewin/"><img src="./images/instagram.png" alt="Instagram"></a>
+        <a href="https://www.linkedin.com/in/jonathon-mayes-474a31b3/"><img src="./images/linkedin.png" alt="LinkedIn"></a>
+        <a href="https://jonathon-trewin.itch.io/"><img src="./images/itch.png" alt="Itch.io"></a>
+      </div>
+    </div>
+    <p class="footer-copy">©Jonathon Mayes 2024 · <a href="https://www.flaticon.com/free-icons/instagram-logo" style="color:#888">Icons: Freepik / Flaticon</a></p>
+  </footer>
 
-                <br><br>
-
-                Stories are where we go to get away, and where we feel most at home.
-
-                <br><br>
-
-                This is what connects all of my work, from my game development to my narrative design; the websites I create and my work in 2D and 3D art. I am, at all times, experimenting with and exploring the what, why and how of digital storytelling.</p>
-
-                <p>More recently, I was Winner of Grads In Gaming's Rising Star 2024 - Game Design Category for my game: <b>Illegal Harvest</b>, and selected for Into Games' IG50 programming category</p>
-
-                <a href="./cv.html"><button>Check Out My CV</button></a>
-            </section>
+  <!-- ── MODAL ─────────────────────────────────────────────── -->
+  <div id="modal-backdrop">
+    <div id="modal">
+      <button id="modal-close">✕ Close</button>
+      <div class="modal-header">
+        <h2 id="modal-title">Title</h2>
+        <p id="modal-role">Role</p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-video-wrap" id="modal-video-wrap">
+          <iframe id="modal-video" src="" allowfullscreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
         </div>
+        <p class="modal-desc" id="modal-desc"></p>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-link" href="#" class="modal-link" target="_blank" rel="noopener">Link</a>
+      </div>
+    </div>
+  </div>
 
-        <section class="mainsection" id="homepage-highlightedworkfull">
-            <h1 class="squigglytext">Recent Work</h1>
-            <br><br>
-            <h2 class="squigglytext">Technical Design</h2>
-            <div id="homepage-highlightedwork">
-                <article id="fathobocard">
-                    <img src="./images/FatHoboBanner.png" alt="Fat Hobo game">
-                </article>
-                <article id="beestekeuzecard">
-                    <img src="./images/BeesteKeuzeBG.png" alt="Beeste Keuze game">
-                </article>
-                <article id="illegalharvestcard">
-                    <img src="./images/illegalHarvestBackground.png" alt="Illegal Harvest game">
-                </article>
-                <article id="ratcard">
-                    <img src="./images/ratlingratscover.png" alt="Ratling Rats game">
-                </article>
-                <article id="bigmekcard">
-                    <img src="./images/bigmek.webp" alt="Big Mek game">
-                </article>
-                <article id="supermarketcard">
-                    <img src="./images/Supermarket.png" alt="Supermarket game">
-                </article>
-                <article id="groovercard">
-                    <img src="./images/groover.jpeg" alt="Groover game">
-                </article>
-            </div>
+  <script>
+    /* ── DATA ────────────────────────────────────────────────── */
+    const works = {
+      illegalharvestcard: {
+        title: "Illegal Harvest",
+        role: "Designer · Artist · Programmer",
+        desc: "My game Illegal Harvest was winner for the Grads in Gaming Rising Star Competition. In the space of a month, I was able to design, prototype, program and playtest this game design prototype. Additionally, I modelled all the characters (including the veggies). Other assets, such as the Truck and Police Boats were created by Ioanna Efthymiadou.\n\nCheck out the Game Design Document at: bit.ly/3UlBWcd",
+        videoURL: "https://www.youtube.com/embed/4-WuU0gLYck?si=uwJeinu4I6SZN98C",
+        hasVideo: true,
+        linkText: "Play it on Itch!",
+        linkAddress: "https://jonathon-trewin.itch.io/lllegal-harvest",
+        bg: "linear-gradient(160deg, #8ecae6 0%, #219ebc 100%)"
+      },
+      bigmekcard: {
+        title: "Big Mek & Kube",
+        role: "Programmer · Implementation",
+        desc: "As part of the Unwrap 2024 Game Jam, my team and I created a co-op city destroying game. I implemented sound, UI and animations. In terms of programming, I took care of enemy AI, Big Mek movement and city destruction.",
+        hasVideo: false,
+        linkText: "Play it on Itch!",
+        linkAddress: "https://redloboe.itch.io/bigmek",
+        bg: "linear-gradient(160deg, #f4a261 0%, #264653 100%)"
+      },
+      fathobocard: {
+        title: "Fat Hobo",
+        role: "Programmer · Narrative Designer",
+        desc: "When he finds Santa Claus dead in an alleyway, Maurice (A.K.A Hobocop) sets out on an adventure across his neighbourhood in the Post-Soviet city of Gorod Natsional. Aided by his best friend, partner and traffic cone Nicholas II, he will have to bargain with the city's denizens to get the answers he needs.\n\nI programmed the entire game, wrote all the dialogue, and led the team.",
+        videoURL: "https://www.youtube.com/embed/RLECC9YOOKI?si=KXSkw48A97Iiz1Tv",
+        hasVideo: true,
+        linkText: "Download on Itch!",
+        linkAddress: "https://jonathon-trewin.itch.io/fat-hobo",
+        bg: "url('./images/FatHoboBanner.png') center/cover"
+      },
+      beestekeuzecard: {
+        title: "Beeste Keuze",
+        role: "Game Direction · Lead Programmer · Lead Designer",
+        desc: "Beeste Keuze is an edu-game funded by Scum Studios and the Flemish Government. It teaches players the difficulty of coalition formation and running governments. I was lead designer and programmer, with David Jávorcsík as lead artist.\n\nMobile- and browser-friendly.",
+        hasVideo: false,
+        linkText: "Play on Itch!",
+        linkAddress: "https://jonathon-trewin.itch.io/beeste-keuze",
+        bg: "url('./images/BeesteBackground.png') center/cover"
+      },
+      ratcard: {
+        title: "Ratling Rats",
+        role: "Programmer · Unity Implementer · Ideation",
+        desc: "Made for the two-day Street Jam 2024. Heavily inspired by Pikmin — you control a mouse commander ordering about his rebellious army of rats. Art by Ziqqy and Bonnie; sound by Willem Hollants.",
+        videoURL: "https://www.youtube.com/embed/U1-B2WD0wtY?si=S_9QuaI4R09O95LT",
+        hasVideo: true,
+        linkText: "Play on Itch!",
+        linkAddress: "https://ziqqy-88.itch.io/rating-rats",
+        bg: "url('./images/ratlingratscover.png') center/cover"
+      },
+      groovercard: {
+        title: "Groover",
+        role: "Blueprints Programmer · Game Design",
+        desc: "A Game Design project to improve my familiarity with Unreal Engine's Blueprints.\n\nGet from one end of the map to the other without running out of moves. Lose lives when you move outside the global rhythm. Gain moves from pickups. Activate teleporters by adjusting the rhythm speed.",
+        videoURL: "https://www.youtube.com/embed/qUxr5cnzRSk?si=d13O0Ai4xhpuIdr1",
+        hasVideo: true,
+        linkText: "Design Process",
+        linkAddress: "https://www.youtube.com/watch?v=UzTghhy8qfE",
+        bg: "linear-gradient(160deg, #000 0%, #e76f51 100%)"
+      },
+      supermarketcard: {
+        title: "Supermarket",
+        role: "Game Designer · Programmer · Writer",
+        desc: "A political narrative game for the 'F#$* Capitalism' gamejam.\n\nCreated with Zain Al Rubaie (Sound) and Ioanna Efthymiadou (Art). Game design was a collaboration.\n\nPassword: gooseberry",
+        hasVideo: false,
+        linkText: "Play on Itch!",
+        linkAddress: "https://jonathon-trewin.itch.io/supermarket-wip",
+        bg: "url('./images/Supermarket.png') center/cover"
+      },
+      "30birdscard": {
+        title: "30 Birds",
+        role: "Narrative Designer",
+        desc: "30 Birds is the tale of detective Zig and her sidekick Hoop the Hoopoe, exploring a dangerous world to solve the case of a missing bird goddess. As narrative designer, I helped create the overarching plot, and wrote the hilarious, strange characters and dialogue — including work with JSON and Twine files.",
+        videoURL: "https://www.youtube.com/embed/zfa0gMgN-w4?si=vpHSCdghKsiuLfNL",
+        hasVideo: true,
+        linkText: "Check it out on Steam!",
+        linkAddress: "https://store.steampowered.com/app/1708770/30_Birds/",
+        bg: "url('./images/30birds.webp') center/cover"
+      },
+      quintencard: {
+        title: "Quinten And The Rabbit",
+        role: "Writer",
+        desc: "A short story about how a greedy little boy gets his comeuppance. Full of rhymes and fable goodness.",
+        hasVideo: false,
+        linkText: "Read Online!",
+        linkAddress: "https://docs.google.com/document/d/1uFQ4biNAe2XC4n9VKnaK6eTuybTVq1BpFCyxNR20ZcE/edit?usp=sharing",
+        bg: "url('./images/QuentinAndTheRabbit.png') center/cover"
+      },
+      cbcard: {
+        title: "Cartoonbase",
+        role: "Writer · Project Manager · Creative Director",
+        desc: "During my tenure at Cartoonbase, I had multiple functions: copy-/script writer, project management, creative direction, and more.\n\nBelow you'll find a link to a selection of videos I worked on in varying capacities — always as writer, sometimes with extended responsibilities.",
+        hasVideo: false,
+        linkText: "Check out my projects!",
+        linkAddress: "https://jonmayes8.wixsite.com/website/work",
+        bg: "url('./images/cbEyes.png') center/cover"
+      }
+    };
 
-            <h2 class="squigglytext">Writing</h2>
-            <div id="homepage-highlightedwork">
-                <article id="30birdscard">
-                    <img src="./images/30birds.jpg" alt="30 Birds">
-                </article>
-                <article id="quintencard">
-                    <img src="./images/QuentinAndTheRabbit.png" alt="Quinten and the Rabbit">
-                </article>
-                <article id="cbcard">
-                    <img src="./images/cbEyes.png" alt="Cartoonbase">
-                </article>
-            </div>
-        </section>
+    /* ── MODAL LOGIC ─────────────────────────────────────────── */
+    const backdrop   = document.getElementById("modal-backdrop");
+    const modal      = document.getElementById("modal");
+    const mTitle     = document.getElementById("modal-title");
+    const mRole      = document.getElementById("modal-role");
+    const mDesc      = document.getElementById("modal-desc");
+    const mVideo     = document.getElementById("modal-video");
+    const mVideoWrap = document.getElementById("modal-video-wrap");
+    const mLink      = document.getElementById("modal-link");
+    const mClose     = document.getElementById("modal-close");
 
-        <div id="linkssection">
-            <h1>Looking for something specific?</h1>
-            <div id="homepage-portfoliolinks">
-                <h2 class="squareTitle">Programming</h2>
-                <h2 class="squareTitle">Tech Design</h2>
-                <h2 class="squareTitle">Narrative Design</h2>
-            </div>
-        </div>
+    function openModal(id) {
+      const w = works[id];
+      if (!w) return;
+      mTitle.textContent   = w.title;
+      mRole.textContent    = w.role;
+      mDesc.textContent    = w.desc;
+      mLink.textContent    = w.linkText;
+      mLink.href           = w.linkAddress;
+      modal.style.background = w.bg;
 
-        <footer>
-            <section id="homepage-contactme">
-                <h1>Reach out!</h1>
-                <div class="socmedlinks">
-                    <a href="mailto:jon.mayes@outlook.com"><img src="./images/email.png" alt="Email"></a>
-                    <a href="https://www.instagram.com/jonotrewin/"><img src="./images/instagram.png" alt="Instagram"></a>
-                    <a href="https://www.linkedin.com/in/jonathon-mayes-474a31b3/"><img src="./images/linkedin.png" alt="LinkedIn"></a>
-                    <a href="https://jonathon-trewin.itch.io/"><img src="./images/itch.png" alt="itch.io"></a>
-                </div>
-            </section>
-            <p style="color: var(--cream); text-align: center;">&copy;Jonathon Mayes 2024</p>
-            <a style="color: var(--cream); padding-left: 2rem; text-decoration: none;" href="https://www.flaticon.com/free-icons/instagram-logo" title="instagram logo icons">Social media icons created by Freepik - Flaticon</a>
-        </footer>
-    </main>
+      if (w.hasVideo) {
+        mVideoWrap.style.display = "block";
+        mVideo.src = w.videoURL;
+      } else {
+        mVideoWrap.style.display = "none";
+        mVideo.src = "";
+      }
 
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+      mVideo.src = ""; // stop video
+    }
+
+    mClose.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    // Attach listeners to all work cards
+    document.querySelectorAll(".work-card").forEach(card => {
+      card.addEventListener("click", () => openModal(card.id));
+    });
+  </script>
 </body>
 </html>
